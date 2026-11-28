@@ -14,4 +14,4 @@ npm install
 npm run dev
 ```
 
-> No es una recomendación de inversión.
+> No es una recomendación de inversión
