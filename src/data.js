@@ -1,7 +1,7 @@
 // Datos verificados: FRED (SP500, DJIA, NASDAQCOM, VIXCLS) y Yahoo Finance (^GSPC history).
 // El cierre del 27/11/2026 proviene de prensa (Reuters/Yahoo vía notas) y queda marcado como provisional.
 
-export const BASE = { date: '2026-11-11', sp: 7619.38, dow: 52486.49, nas: 25466.19 }
+export const BASE = { date: '2026-11-11', sp: 7619.38, dow: 52486.49, nas: 25466.19, vix: 17.49, nvda: 173.73 }
 
 export const DAYS = [
   { date: '2026-11-12', sp: 7592.40, dow: 52297.09, nas: 25366.09, vix: 18.70, act: 1 },
@@ -59,6 +59,24 @@ export const SOURCES = [
     level: 'high',
   },
   {
+    data: { es: 'S&P 500: apertura, máximo, mínimo y volumen', en: 'S&P 500: open, high, low and volume' },
+    source: 'Yahoo Finance (^GSPC)',
+    url: 'https://finance.yahoo.com/quote/%5EGSPC/history/',
+    level: 'high',
+  },
+  {
+    data: { es: 'Nvidia diario 11–20/11', en: 'Nvidia daily Nov 11–20' },
+    source: 'Yahoo Finance + Nasdaq.com (vía Gotrade)',
+    url: 'https://finance.yahoo.com/quote/NVDA/history/',
+    level: 'high',
+  },
+  {
+    data: { es: 'Nvidia 23/11 (+31,5%)', en: 'Nvidia Nov 23 (+31.5%)' },
+    source: { es: 'Prensa (serie aún no publicada)', en: 'Press (series not yet published)' },
+    url: 'https://www.cnbc.com/2026/11/22/stock-market-today-live-updates.html',
+    level: 'medium',
+  },
+  {
     data: { es: 'Reincorporación de Jensen Huang', en: 'Jensen Huang reinstated' },
     source: 'NVIDIA 8-K (SEC EDGAR)',
     url: 'https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm',
@@ -77,6 +95,12 @@ export const SOURCES = [
     level: 'medium',
   },
   {
+    data: { es: 'Declaración de Huang ante el Congreso (1/12)', en: 'Huang before Congress (Dec 1)' },
+    source: 'Axios, Reuters, Bloomberg Government',
+    url: 'https://axios.com/2026/11/17/nvidia-jensen-huang-congress-testify-dates',
+    level: 'high',
+  },
+  {
     data: { es: 'Expectativas de la Fed (suba en diciembre)', en: 'Fed expectations (December hike)' },
     source: 'Trading Economics, PIMCO, Oxford Economics',
     url: 'https://tradingeconomics.com/united-states/implied-rates/news/602003',
@@ -89,3 +113,35 @@ export const SOURCES = [
     level: 'pending',
   },
 ]
+
+// ---------- Datos crudos adicionales ----------
+// S&P 500: apertura, máximo, mínimo, cierre y volumen (Yahoo Finance, ^GSPC historical data)
+export const SP_OHLC = {
+  '2026-11-11': { o: 7586.65, h: 7647.20, l: 7571.88, c: 7619.38, v: 4493200000 },
+  '2026-11-12': { o: 7550.84, h: 7652.76, l: 7550.84, c: 7592.40, v: 4693040000 },
+  '2026-11-13': { o: 7616.85, h: 7621.78, l: 7499.40, c: 7561.67, v: 4372990000 },
+  '2026-11-16': { o: 7513.98, h: 7515.60, l: 7400.15, c: 7416.59, v: 5152460000 },
+  '2026-11-17': { o: 7411.02, h: 7415.37, l: 7288.34, c: 7340.53, v: 5165100000 },
+  '2026-11-18': { o: 7355.69, h: 7367.68, l: 7285.76, c: 7323.63, v: 5388180000 },
+  '2026-11-19': { o: 7389.26, h: 7415.64, l: 7173.63, c: 7175.83, v: 5692800000 },
+  '2026-11-20': { o: 7150.39, h: 7198.67, l: 6882.66, c: 6910.39, v: 6679680000 },
+  '2026-11-23': { o: 7227.41, h: 7295.60, l: 7152.66, c: 7237.17, v: 5608530000 },
+  '2026-11-24': { o: 7172.33, h: 7223.95, l: 7138.93, c: 7201.09, v: 5244060000 },
+  '2026-11-25': { o: 7060.33, h: 7199.31, l: 6970.11, c: 7182.78, v: 5520150000 },
+}
+
+// Nvidia (NVDA): Yahoo Finance, cruzado con Gotrade/Nasdaq.com y prensa.
+// Del 23/11 en adelante Yahoo todavía no publica la serie: solo la variación reportada por prensa.
+export const NVDA = {
+  '2026-11-11': { o: 172.80, h: 177.54, l: 170.77, c: 173.73, v: 339214800 },
+  '2026-11-12': { o: 151.01, h: 167.14, l: 148.80, c: 166.19, v: 747707600 },
+  '2026-11-13': { o: 169.91, h: 170.00, l: 158.39, c: 162.85, v: 365796600 },
+  '2026-11-16': { o: 159.02, h: 163.20, l: 155.01, c: 156.14, v: 333822100 },
+  '2026-11-17': { o: 156.90, h: 158.19, l: 150.33, c: 155.46, v: 406985100 },
+  '2026-11-18': { o: 159.19, h: 159.70, l: 150.40, c: 150.96, v: 349791400 },
+  '2026-11-19': { o: 152.92, h: 158.13, l: 145.71, c: 145.98, v: 322940100 },
+  '2026-11-20': { o: 143.52, h: 143.73, l: 124.50, c: 125.53, v: 626373200 },
+}
+export const NVDA_PRESS = { '2026-11-23': 0.315 } // +31,5% según prensa; cierre aún no publicado en Yahoo
+export const NVDA_AVG30_VOL_NOV12 = 144400000 // volumen promedio 30 días al 12/11 (Nasdaq.com vía Gotrade)
+export const VIX_PREV = 17.49 // VIX 11/11 (FRED)

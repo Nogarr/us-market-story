@@ -82,8 +82,22 @@ export const SLIDES = [
   {
     id: 'sum3', camera: 'boss', mood: 'calm', section: S.summary, panel: 'daily', date: '2026-11-27',
     bubbles: {
-      es: ['Tres: todo pasó con la inflación alta y una Fed que se prepara para SUBIR las tasas.', 'Acá tienen el diario de cada jornada. Ahora, la historia completa en tres actos.'],
-      en: ['Three: all of this with high inflation and a Fed getting ready to RAISE rates.', "Here's the day-by-day log. Now, the full story in three acts."],
+      es: ['Tres: todo pasó con la inflación alta y una Fed que se prepara para SUBIR las tasas.', 'Acá tienen el diario de cada jornada. Antes de la historia, vamos a los datos crudos.'],
+      en: ['Three: all of this with high inflation and a Fed getting ready to RAISE rates.', "Here's the day-by-day log. Before the story, let's look at the raw data."],
+    },
+  },
+  {
+    id: 'raw', camera: 'board', mood: 'think', section: { es: 'Datos crudos', en: 'Raw data' }, panel: 'raw', date: '2026-11-25',
+    bubbles: {
+      es: ['Ahora, sin cuentos: los números tal cual los publica el mercado.', 'Apertura, máximo, mínimo, cierre y volumen de cada jornada, más Nvidia día por día. Se pueden descargar en CSV y verificar.'],
+      en: ['Now, no storytelling: the numbers exactly as the market publishes them.', 'Open, high, low, close and volume for every session, plus Nvidia day by day. Download the CSV and check them yourself.'],
+    },
+  },
+  {
+    id: 'stats', camera: 'boss2', mood: 'calm', section: { es: 'Estadísticas', en: 'Statistics' }, panel: 'stats', date: '2026-11-27',
+    bubbles: {
+      es: ['Con esos datos crudos calculé estas métricas en código, no a ojo.', 'Lo más fuerte: el S&P cayó en 9 de las 11 jornadas, y Nvidia bajó las 7 ruedas seguidas del 12 al 20: −27,7%.', 'Y el S&P y el VIX se movieron casi en espejo: correlación de −0,96. Cuando cae la bolsa, sube el miedo.'],
+      en: ['With that raw data I computed these metrics in code, not by eye.', 'The headline: the S&P fell in 9 of 11 sessions, and Nvidia dropped 7 sessions in a row from the 12th to the 20th: −27.7%.', 'And the S&P and the VIX moved almost as mirror images: a −0.96 correlation. When stocks fall, fear rises.'],
     },
   },
   {
@@ -124,8 +138,8 @@ export const SLIDES = [
     id: 'act2b', camera: 'wide', mood: 'panic', section: S.act2, panel: 'act', date: '2026-11-20',
     range: [5, 6],
     bubbles: {
-      es: ['Jueves 19: Anthropic sale a la bolsa. Es la mayor salida a bolsa de la historia.', 'Pero ese mismo día, más del 90% de las acciones del S&P 500 caen.', 'Viernes 20: ¡PÁNICO! El S&P se desploma 3,7% y entra en corrección: más de 10% abajo de su máximo.'],
-      en: ['Thursday the 19th: Anthropic goes public. The largest IPO in history.', 'But that same day, more than 90% of S&P 500 stocks fall.', 'Friday the 20th: PANIC! The S&P plunges 3.7% and enters a correction: more than 10% below its peak.'],
+      es: ['Jueves 19: Anthropic sale a la bolsa. Es la mayor salida a bolsa de la historia.', 'Pero ese mismo día, más del 90% de las acciones del S&P 500 caen.', 'Viernes 20: ¡PÁNICO! El S&P se desploma 3,7%, Nvidia se hunde 14% y el índice entra en corrección: más de 10% abajo de su máximo.'],
+      en: ['Thursday the 19th: Anthropic goes public. The largest IPO in history.', 'But that same day, more than 90% of S&P 500 stocks fall.', 'Friday the 20th: PANIC! The S&P plunges 3.7%, Nvidia sinks 14% and the index enters a correction: more than 10% below its peak.'],
     },
     stats: [
       { label: { es: 'S&P 500 en la semana', en: 'S&P 500 for the week' }, value: (f) => f.pct(6910.39 / 7561.67 - 1) },
@@ -200,6 +214,23 @@ export const SLIDES = [
     },
   },
   {
+    id: 'conclusion', camera: 'boss', mood: 'think', section: { es: 'Conclusión', en: 'Conclusion' }, panel: 'conclusion', date: '2026-11-27',
+    bubbles: {
+      es: [
+        'Cierro con la conclusión. En 15 días el S&P perdió 3,9%: cayó 9% hasta el piso y recuperó un poco más de la mitad.',
+        'La lección principal: el mercado está tan concentrado en la IA que el problema de una sola empresa se volvió el problema de todo el índice.',
+        'El rebote fue fuerte, pero lo de fondo sigue igual: inflación alta y una Fed que se prepara para subir tasas.',
+        'Lo próximo a mirar: Huang declara ante el Congreso el 1 de diciembre, y la Fed decide en su reunión de diciembre.',
+      ],
+      en: [
+        "Let me wrap up. In 15 days the S&P lost 3.9%: it fell 9% to the low and won back a bit more than half.",
+        "The main lesson: the market is so concentrated in AI that one company's problem became the whole index's problem.",
+        'The rebound was strong, but the backdrop has not changed: high inflation and a Fed getting ready to raise rates.',
+        "What to watch next: Huang appears before Congress on December 1, and the Fed decides at its December meeting.",
+      ],
+    },
+  },
+  {
     id: 'end', camera: 'title', mood: 'cheer', section: S.end, panel: 'end', date: '2026-11-27',
     bubbles: {
       es: ['¡Eso es todo, piso! Gracias por mirar.'],
@@ -246,6 +277,42 @@ export const PANELS = {
         '2026-11-27': 'Media jornada: suba',
       },
     },
+    raw: {
+      title: 'Datos crudos',
+      tabs: ['S&P 500 (OHLC)', 'Índices', 'Nvidia'],
+      ohlc: ['Fecha', 'Apertura', 'Máximo', 'Mínimo', 'Cierre', 'Volumen'],
+      idx: ['Fecha', 'S&P 500', 'Dow Jones', 'Nasdaq', 'VIX'],
+      nvda: ['Fecha', 'Apertura', 'Máximo', 'Mínimo', 'Cierre', 'Día', 'Volumen'],
+      candles: 'Velas diarias del S&P 500 (verde: cerró arriba de la apertura; rojo: abajo) y volumen operado.',
+      nvdaNote: 'Del 23/11 en adelante Yahoo todavía no publica la serie de Nvidia: el 23/11 la prensa reporta +31,5%.',
+      ohlcNote: 'Volumen en miles de millones de acciones. El 27/11 solo tiene cierre (provisional, de prensa).',
+      download: 'Descargar CSV',
+    },
+    statsP: {
+      title: 'Estadísticas del período',
+      cols: ['', 'S&P 500', 'Dow Jones', 'Nasdaq'],
+      rows: { updown: 'Días en suba / baja', best: 'Mejor día', worst: 'Peor día', avgAbs: 'Movimiento diario promedio', vol: 'Volatilidad diaria (desvío)', annVol: 'Volatilidad anualizada', mdd: 'Caída máxima (cierre a cierre)' },
+      market: 'Mercado (S&P 500)',
+      tiles: {
+        maxVol: 'Volumen del 20/11 vs. promedio del período',
+        maxRange: 'Mayor rango intradía (20/11, máx. − mín.)',
+        avgRange: 'Rango intradía promedio',
+        intraday: 'Mínimo intradía vs. 12/11',
+        corrNas: 'Correlación diaria S&P 500 – Nasdaq',
+        corrVix: 'Correlación diaria S&P 500 – VIX',
+        nasVsSp: 'Volatilidad del Nasdaq vs. S&P 500',
+      },
+      nvda: 'Nvidia (12 al 20/11)',
+      nvdaTiles: {
+        total: 'Variación 11/11 → 20/11',
+        streak: 'Jornadas en baja',
+        worst: 'Peor día (20/11)',
+        vol12: 'Volumen del 12/11 vs. promedio de 30 días',
+        beta: 'Beta vs. S&P 500 (7 jornadas)',
+      },
+      note: 'Calculado en código a partir de los cierres de FRED/Yahoo. Volatilidad = desvío estándar de las variaciones diarias (anualizada × √252). Con 7 a 11 jornadas, las correlaciones y la beta son indicativas.',
+    },
+    actRaw: { cols: ['Fecha', 'S&P 500', 'Dow', 'Nasdaq', 'VIX', 'NVDA'], vol: 'Vol.', range: 'Rango' },
     actWindow: 'Lo que pasó',
     context: {
       title: 'Contexto de fondo',
@@ -268,6 +335,7 @@ export const PANELS = {
         { h: 'Investigación', p: 'Claude buscó en la web los cierres diarios (AP), las causas de cada día (CNBC, Zacks, Barchart) y el contexto (Fed, IPO).' },
         { h: 'Verificación cruzada', p: 'Comparé cada cierre en FRED y en Yahoo Finance: coincidieron exactos hasta el 25/11.' },
         { h: 'Corrección', p: 'Tres cierres que habíamos estimado se reemplazaron por los oficiales. El del 27/11 queda marcado como provisional.' },
+        { h: 'Cálculo', p: 'Las estadísticas (volatilidad, correlaciones, caída máxima, beta) se calculan en código desde los datos crudos, no las estima la IA. El CSV se puede descargar.' },
         { h: 'Storytelling', p: 'Ordené los datos en tres actos (shock, desplome y rebote) para que se entienda sin saber de finanzas.' },
         { h: 'Construcción', p: 'Claude programó la escena 3D en React Three Fiber; yo definí la estética, la estructura y revisé cada escena. Publicado en Vercel.' },
       ],
@@ -279,6 +347,46 @@ export const PANELS = {
       cols: ['Dato', 'Fuente', 'Confianza'],
       levels: { high: 'Alta', medium: 'Media-alta', pending: 'Pendiente' },
       note: 'Las causas de cada día son interpretación periodística; los números vienen de fuentes oficiales.',
+    },
+    conclusion: {
+      title: 'Conclusión del análisis',
+      verdict: 'Fueron 15 días de alta volatilidad: el mercado cayó 9% en una semana, recuperó más de la mitad y terminó 3,9% abajo. El rebote fue fuerte, pero las causas de fondo siguen abiertas.',
+      blocks: [
+        {
+          h: '1. El balance: más bajas que subas, y un rebote que no alcanzó',
+          p: 'Del 12 al 27/11 el S&P 500 perdió 3,9%, el Dow 2,9% y el Nasdaq 4,9%. El S&P cayó en 9 de las 11 jornadas. Del cierre del 12/11 al piso del 20/11 perdió 9,0%, y en el peor momento del día llegó a estar 9,3% abajo. Desde el piso recuperó 5,6%: un poco más de la mitad de lo perdido, pero no todo.',
+          chips: ['S&P −3,9%', '9 de 11 días en baja', 'Caída máx. −9,0%', 'Rebote +5,6%'],
+        },
+        {
+          h: '2. La causa principal: concentración en la IA',
+          p: 'El detonante no fue un dato económico sino una noticia de una sola empresa. Nvidia cayó en las 7 jornadas del 12 al 20/11 (−27,7%) y se movió 2,8 veces lo que el S&P. El Nasdaq, más cargado de tecnológicas, fue 1,38 veces más volátil que el S&P, y los dos se movieron casi idénticos (correlación 0,99). Cuando pocas empresas pesan tanto, el problema de una se vuelve el problema del índice.',
+          chips: ['Nvidia −27,7%', 'Beta 2,8', 'Nasdaq ×1,38 más volátil', 'Correlación 0,99'],
+        },
+        {
+          h: '3. Los resultados no alcanzaron: pesó más la incertidumbre',
+          p: 'Nvidia presentó ingresos por US$115.800 millones, más del doble que un año antes, y aun así cayó 2,9% al día siguiente. El mercado reaccionó más a quién conduce la empresa que a cuánto vende: el rebote más grande (+4,7% del S&P, +31,5% de Nvidia) llegó recién con la vuelta de Huang, no con los números.',
+          chips: ['Ingresos +103% interanual', 'Nvidia −2,9% al día siguiente', 'S&P +4,7% con la vuelta de Huang'],
+        },
+        {
+          h: '4. El miedo se puede medir',
+          p: 'El VIX pasó de 18,70 a 35,89 (×1,9) y se movió casi en espejo con el S&P (correlación −0,96): cada caída de la bolsa vino con una suba del miedo. El volumen más alto del período (6,68 mil millones de acciones, 25% sobre el promedio) y el mayor rango del día (316 puntos) coincidieron con el piso del 20/11.',
+          chips: ['VIX ×1,9', 'Correlación −0,96', 'Volumen +25% el 20/11'],
+        },
+        {
+          h: '5. Lo que el rebote no resolvió',
+          p: 'Las presiones de fondo siguen: la inflación mayorista subió 6,5% anual en octubre, el dato de inflación del 25/11 volvió a salir alto y el mercado le daba más de 90% de chances a una suba de tasas de la Fed en diciembre. Al 27/11 el S&P sigue 3,9% abajo del 12/11 y todavía por debajo de su máximo de octubre.',
+          chips: ['PPI +6,5% anual', 'Fed: +90% de chances de suba', 'S&P aún bajo su máximo'],
+        },
+      ],
+      watchH: 'Qué mirar en las próximas semanas',
+      watch: [
+        '1/12: Jensen Huang declara ante tres comités de la Cámara de Representantes (entrevista a puertas cerradas). El 2/12 declara el abogado general de Nvidia.',
+        'La reunión de diciembre de la Fed: si confirma la suba de tasas que el mercado ya espera.',
+        'Los próximos datos de inflación, que vienen saliendo altos.',
+        'El cierre oficial del 27/11 en FRED y Yahoo, para confirmar el dato provisional.',
+      ],
+      limitsH: 'Límites de este análisis',
+      limits: 'Son 11 jornadas: alcanza para describir lo que pasó, no para predecir. Las correlaciones y la beta con tan pocos datos son indicativas. Las causas de cada día son interpretación periodística; los números vienen de fuentes oficiales. No es una recomendación de inversión.',
     },
     end: {
       title: '¡Gracias!',
@@ -323,6 +431,42 @@ export const PANELS = {
         '2026-11-27': 'Half-day session: gains',
       },
     },
+    raw: {
+      title: 'Raw data',
+      tabs: ['S&P 500 (OHLC)', 'Indexes', 'Nvidia'],
+      ohlc: ['Date', 'Open', 'High', 'Low', 'Close', 'Volume'],
+      idx: ['Date', 'S&P 500', 'Dow Jones', 'Nasdaq', 'VIX'],
+      nvda: ['Date', 'Open', 'High', 'Low', 'Close', 'Day', 'Volume'],
+      candles: 'Daily S&P 500 candles (green: closed above the open; red: below) and traded volume.',
+      nvdaNote: 'From Nov 23 on, Yahoo has not yet published the Nvidia series: the press reports +31.5% on Nov 23.',
+      ohlcNote: 'Volume in billions of shares. Nov 27 has a close only (provisional, from the press).',
+      download: 'Download CSV',
+    },
+    statsP: {
+      title: 'Period statistics',
+      cols: ['', 'S&P 500', 'Dow Jones', 'Nasdaq'],
+      rows: { updown: 'Up / down days', best: 'Best day', worst: 'Worst day', avgAbs: 'Average daily move', vol: 'Daily volatility (std. dev.)', annVol: 'Annualized volatility', mdd: 'Max drawdown (close to close)' },
+      market: 'Market (S&P 500)',
+      tiles: {
+        maxVol: 'Nov 20 volume vs. period average',
+        maxRange: 'Largest intraday range (Nov 20, high − low)',
+        avgRange: 'Average intraday range',
+        intraday: 'Intraday low vs. Nov 12',
+        corrNas: 'Daily correlation S&P 500 – Nasdaq',
+        corrVix: 'Daily correlation S&P 500 – VIX',
+        nasVsSp: 'Nasdaq volatility vs. S&P 500',
+      },
+      nvda: 'Nvidia (Nov 12–20)',
+      nvdaTiles: {
+        total: 'Change Nov 11 → Nov 20',
+        streak: 'Down sessions',
+        worst: 'Worst day (Nov 20)',
+        vol12: 'Nov 12 volume vs. 30-day average',
+        beta: 'Beta vs. S&P 500 (7 sessions)',
+      },
+      note: 'Computed in code from FRED/Yahoo closes. Volatility = standard deviation of daily changes (annualized × √252). With 7 to 11 sessions, correlations and beta are indicative.',
+    },
+    actRaw: { cols: ['Date', 'S&P 500', 'Dow', 'Nasdaq', 'VIX', 'NVDA'], vol: 'Vol.', range: 'Range' },
     actWindow: 'What happened',
     context: {
       title: 'The big picture',
@@ -345,6 +489,7 @@ export const PANELS = {
         { h: 'Research', p: 'Claude searched the web for daily closes (AP), what drove each day (CNBC, Zacks, Barchart) and context (Fed, IPO).' },
         { h: 'Cross-check', p: 'I compared every close in FRED and Yahoo Finance: they matched exactly through Nov 25.' },
         { h: 'Correction', p: 'Three closes we had estimated were replaced with official figures. Nov 27 stays flagged as provisional.' },
+        { h: 'Calculation', p: 'The statistics (volatility, correlations, max drawdown, beta) are computed in code from the raw data, not estimated by the AI. The CSV is downloadable.' },
         { h: 'Storytelling', p: 'I organized the data into three acts (shock, crash, rebound) so it makes sense without a finance background.' },
         { h: 'Build', p: 'Claude coded the 3D scene in React Three Fiber; I defined the look, the structure and reviewed every scene. Deployed on Vercel.' },
       ],
@@ -356,6 +501,46 @@ export const PANELS = {
       cols: ['Data', 'Source', 'Confidence'],
       levels: { high: 'High', medium: 'Medium-high', pending: 'Pending' },
       note: 'What drove each day is journalistic interpretation; the numbers come from official sources.',
+    },
+    conclusion: {
+      title: 'Conclusion of the analysis',
+      verdict: 'Fifteen days of high volatility: the market fell 9% in a week, won back more than half and ended 3.9% lower. The rebound was strong, but the underlying causes are still unresolved.',
+      blocks: [
+        {
+          h: '1. The balance: more down days than up, and a rebound that fell short',
+          p: 'From Nov 12 to 27 the S&P 500 lost 3.9%, the Dow 2.9% and the Nasdaq 4.9%. The S&P fell in 9 of 11 sessions. From the Nov 12 close to the Nov 20 low it lost 9.0%, and at its intraday worst it was 9.3% down. From the low it recovered 5.6%: a bit more than half of the loss, but not all of it.',
+          chips: ['S&P −3.9%', '9 of 11 days down', 'Max drawdown −9.0%', 'Rebound +5.6%'],
+        },
+        {
+          h: '2. The main cause: concentration in AI',
+          p: 'The trigger was not economic data but news about a single company. Nvidia fell in all 7 sessions from Nov 12 to 20 (−27.7%) and moved 2.8 times as much as the S&P. The tech-heavy Nasdaq was 1.38 times as volatile as the S&P, and the two moved almost identically (0.99 correlation). When a few companies weigh this much, one company\'s problem becomes the index\'s problem.',
+          chips: ['Nvidia −27.7%', 'Beta 2.8', 'Nasdaq ×1.38 volatility', '0.99 correlation'],
+        },
+        {
+          h: '3. Strong results were not enough: uncertainty weighed more',
+          p: 'Nvidia reported US$115.8 billion in revenue, more than double a year earlier, and still fell 2.9% the next day. The market reacted more to who leads the company than to how much it sells: the biggest rebound (S&P +4.7%, Nvidia +31.5%) came only with Huang\'s return, not with the numbers.',
+          chips: ['Revenue +103% YoY', 'Nvidia −2.9% next day', 'S&P +4.7% on Huang\'s return'],
+        },
+        {
+          h: '4. Fear can be measured',
+          p: 'The VIX went from 18.70 to 35.89 (×1.9) and moved almost as a mirror image of the S&P (−0.96 correlation): every drop in stocks came with a rise in fear. The highest volume of the period (6.68 billion shares, 25% above average) and the widest daily range (316 points) both landed on the Nov 20 low.',
+          chips: ['VIX ×1.9', '−0.96 correlation', 'Volume +25% on Nov 20'],
+        },
+        {
+          h: '5. What the rebound did not fix',
+          p: 'The underlying pressures remain: wholesale inflation rose 6.5% year over year in October, the Nov 25 inflation reading came in hot again, and markets saw a 90%+ chance of a Fed rate hike in December. As of Nov 27 the S&P is still 3.9% below Nov 12 and below its October peak.',
+          chips: ['PPI +6.5% YoY', 'Fed: 90%+ odds of a hike', 'S&P still below peak'],
+        },
+      ],
+      watchH: 'What to watch in the coming weeks',
+      watch: [
+        'Dec 1: Jensen Huang appears before three House committees (closed-door interview). Nvidia\'s general counsel follows on Dec 2.',
+        'The Fed\'s December meeting: whether it delivers the hike markets already expect.',
+        'The next inflation readings, which keep coming in hot.',
+        'The official Nov 27 close in FRED and Yahoo, to confirm the provisional figure.',
+      ],
+      limitsH: 'Limits of this analysis',
+      limits: 'This covers 11 sessions: enough to describe what happened, not to predict. With so few data points, correlations and beta are indicative. What drove each day is journalistic interpretation; the numbers come from official sources. This is not investment advice.',
     },
     end: {
       title: 'Thank you!',
